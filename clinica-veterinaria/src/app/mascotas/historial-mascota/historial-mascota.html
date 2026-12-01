@@ -1,0 +1,29 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-header text-white" style="background-color: #3b7a6b;">
+    <h5 class="mb-0">Historial por Mascota</h5>
+  </div>
+  <div class="card-body bg-white">
+    <div class="mb-3 col-md-5">
+      <label class="form-label">Filtrar por mascota</label>
+      <select class="form-select" [(ngModel)]="mascotaIdSeleccionada">
+        <option [value]="0">Todas las mascotas</option>
+        <option *ngFor="let m of mascotas" [value]="m.id">
+          {{ m.nombre }} - Dueño: {{ m.dueno.nombre }}
+        </option>
+      </select>
+    </div>
+
+    <div class="list-group">
+      <div *ngFor="let item of citasFiltradas" class="list-group-item">
+        <div class="d-flex justify-content-between">
+          <strong>{{ item.mascotaNombre }} - {{ item.motivo }}</strong>
+          <small>{{ item.fecha }} {{ item.hora }}</small>
+        </div>
+        <p class="mb-1 mt-1">
+          Diagnóstico: {{ item.diagnostico || 'Sin diagnóstico aún' }}
+        </p>
+        <small class="text-muted">Estado: {{ item.estado | estadoCita }}</small>
+      </div>
+    </div>
+  </div>
+</div>

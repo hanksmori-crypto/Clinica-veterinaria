@@ -1,0 +1,85 @@
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header text-white" style="background-color: #2c6e91;">
+        <h5 class="mb-0">Agendar Cita</h5>
+      </div>
+      <div class="card-body bg-white">
+        <div *ngIf="horarioOcupado" class="alert alert-danger py-2">
+          Ya existe una cita en esa fecha y hora.
+        </div>
+
+        <form [formGroup]="citaForm" (ngSubmit)="agendar()">
+          <div class="mb-2">
+            <label class="form-label">Mascota</label>
+            <select class="form-select" formControlName="mascotaId">
+              <option value="">Elige una mascota</option>
+              <option *ngFor="let m of mascotas" [value]="m.id">
+                {{ m.nombre }} ({{ m.dueno.nombre }})
+              </option>
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Fecha</label>
+            <input type="date" class="form-control" formControlName="fecha">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Hora</label>
+            <select class="form-select" formControlName="hora">
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:30">11:30</option>
+              <option value="15:00">15:00</option>
+              <option value="16:30">16:30</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Motivo</label>
+            <input type="text" class="form-control" formControlName="motivo">
+          </div>
+
+          <button type="submit" class="btn text-white w-100" style="background-color: #3b7a6b;" [disabled]="citaForm.invalid">
+            Guardar Cita
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header text-white" style="background-color: #34495e;">
+        <h5 class="mb-0">Citas Programadas</h5>
+      </div>
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Fecha y Hora</th>
+              <th>Mascota</th>
+              <th>Motivo</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of citas" [appCitaProxima]="c">
+              <td>{{ c.fecha }} - {{ c.hora }}</td>
+              <td>{{ c.mascotaNombre }}</td>
+              <td>{{ c.motivo }}</td>
+              <td>{{ c.estado | estadoCita }}</td>
+              <td>
+                <button *ngIf="c.estado === 'PENDIENTE'" class="btn btn-sm btn-outline-success" (click)="marcarAtendida(c)">
+                  Atender
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
